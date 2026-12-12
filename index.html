@@ -204,6 +204,25 @@
     color:var(--red-deep);
   }
 
+  .badge-status{
+    display:inline-block;
+    font-family:'IBM Plex Mono', monospace;
+    font-weight:700;
+    font-size:11px;
+    letter-spacing:.03em;
+    padding:2px 7px;
+    border-radius:2px;
+    margin-top:6px;
+    margin-right:4px;
+  }
+  .st-waiting{background:#e4ebe4;color:var(--green-deep);}
+  .st-safety{background:#f3e8cf;color:var(--gold-deep);}
+  .st-none{background:#e9e4d6;color:var(--ink-soft);}
+  .st-unknown{background:#fff;color:var(--ink-soft);border:1px dashed var(--ink-faint);}
+  .badge-top{background:var(--gold);color:#fff;}
+  .status-sub{display:block;font-size:12.5px;color:var(--ink-faint);margin-top:3px;}
+  tr.divider-row td .count{color:var(--ink);font-weight:700;}
+
   /* ===== Excluded strip ===== */
   .excluded{
     margin-top:40px;
@@ -317,7 +336,7 @@
       <span>&middot;</span>
       <span>Merit aid only &mdash; no need-based aid assumed</span>
       <span>&middot;</span>
-      <span>Top picks pinned at top &middot; rest sorted cheapest &rarr; most expensive</span>
+      <span>Grouped by application status &middot; top 3 pinned first &middot; each group sorted cheapest &rarr; most expensive</span>
     </div>
   </header>
 
@@ -345,7 +364,7 @@
   </section>
 
   <h2 class="section">The lineup</h2>
-  <p class="section-note">Top picks are pinned at the top, above the divider. Click any column header to re-sort &mdash; top picks stay grouped at top, sorted among themselves, with the rest sorted below. &ldquo;Recognition&rdquo; is not an official ranking &mdash; no single canonical one exists for undergraduate BFA MT &mdash; it's a directional 1&ndash;10 read on how known each program is in the field, built from national &ldquo;top&rdquo; program lists, notable faculty/alumni, and accreditation. See methodology below.</p>
+  <p class="section-note">Programs are grouped by where each application stands. The top 3 &mdash; UC Irvine, UCLA and Nazareth &mdash; stay pinned at the top with a gold badge. Below them: other schools applied to and waiting, the AMDA safety (July audition), and schools not applied to. Click any column header to re-sort &mdash; groups stay in order, and rows sort within each group. &ldquo;Recognition&rdquo; is not an official ranking &mdash; no single canonical one exists for undergraduate BFA MT &mdash; it&rsquo;s a directional 1&ndash;10 read on how known each program is in the field, built from national &ldquo;top&rdquo; program lists, notable faculty/alumni, and accreditation. See methodology below.</p>
 
   <div class="table-scroll">
   <table id="bfa-table">
@@ -360,332 +379,7 @@
         <th data-key="admit" data-type="text">Admission path <span class="arrow">&#9662;</span></th>
       </tr>
     </thead>
-    <tbody id="table-body">
-      <tr>
-        <td class="school">
-          <span class="school-name"><a href="https://www.arts.uci.edu/drama/programs/bfa" target="_blank" rel="noopener">UC Irvine</a></span>
-          <span class="school-tag">Irvine, CA</span>
-        </td>
-        <td>
-          <span class="figure">$40,900</span>
-          <span class="figure-sub">Need-based aid only &mdash; sticker is the real number</span>
-        </td>
-        <td>
-          <span class="dash">&mdash;</span>
-        </td>
-        <td><span class="how-tag">None (test-blind)</span><span class="figure-sub">UC doesn&rsquo;t use SAT for admission or scholarships, per UC&rsquo;s own statement.</span></td>
-        <td>
-          <div class="bulbs"><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span></div>
-          <span class="rec-label">6/10 &middot; UC academic halo; MT itself less cited</span>
-        </td>
-        <td><span class="flag flag-red">RISK</span><br><span style="font-size:14px;">Front-loaded &mdash; audition happens after enrolling</span></td>
-        <td style="font-size:14px;color:var(--ink-soft);">No audition to enroll &mdash; academic admit, then audition</td>
-      </tr>
-      <tr>
-        <td class="school">
-          <span class="school-name"><a href="https://tft.ucla.edu/programs/theater-ba/musical-theater-emphasis/" target="_blank" rel="noopener">UCLA</a></span>
-          <span class="school-tag">Los Angeles, CA</span>
-          <span class="badge-not-bfa">BA, NOT BFA</span>
-        </td>
-        <td>
-          <span class="figure">$45,500</span>
-          <span class="figure-sub">CA resident, on-campus &mdash; UCLA's own 2026&ndash;27 estimate</span>
-        </td>
-        <td>
-          <span class="dash">&mdash;</span>
-        </td>
-        <td><span class="how-tag">None (test-blind)</span><span class="figure-sub">UC doesn&rsquo;t use SAT for admission or scholarships, per UC&rsquo;s own statement.</span></td>
-        <td>
-          <span class="rec-label">N/A &mdash; no BFA Musical Theatre program exists to score</span>
-        </td>
-        <td><span class="flag flag-neutral">&mdash;</span><br><span style="font-size:14px;">N/A &mdash; has a light MT emphasis, not a dedicated pipeline</span></td>
-        <td style="font-size:14px;color:var(--ink-soft);">General UCLA admission &mdash; has an audition-gated MT emphasis, but light/integrated, not a dedicated pipeline</td>
-      </tr>
-      <tr>
-        <td class="school">
-          <span class="school-name"><a href="https://www2.naz.edu/academics/musical-theatre-degree-program/" target="_blank" rel="noopener">Nazareth University</a></span>
-          <span class="school-tag">Rochester, NY</span>
-        </td>
-        <td>
-          <span class="figure">$63,120</span>
-          <span class="figure-sub">Highest sticker on the list</span>
-        </td>
-        <td>
-          <span class="figure best-case">$38,000</span><sup class="footnote-marker">&dagger;</sup><span class="figure-sub">Automatic Presidential award at 93&ndash;100 weighted GPA &mdash; no separate application</span>
-        </td>
-        <td><span class="how-tag">GPA</span><span class="figure-sub">Automatic by weighted GPA: $25K / $22K / $20K. No SAT.</span></td>
-        <td>
-          <div class="bulbs"><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span></div>
-          <span class="rec-label">6/10 &middot; Strong alumni placement, not top-10 cited</span>
-        </td>
-        <td><span class="flag flag-red">RISK</span><br><span style="font-size:14px;">Sophomore-year adjudication &amp; 3.0 major GPA required &mdash; documented</span></td>
-        <td style="font-size:14px;color:var(--ink-soft);">Audition required, GPA-based merit stacks separately</td>
-      </tr>
-      <tr class="divider-row"><td colspan="7">Top picks, above &mdash; full field, below</td></tr>
-      <tr>
-        <td class="school">
-          <span class="school-name"><a href="https://www.wcu.edu/learn/programs/theatre/" target="_blank" rel="noopener">Western Carolina University</a></span>
-          <span class="school-tag">Cullowhee, NC</span>
-        </td>
-        <td>
-          <span class="figure">$25,400</span>
-          <span class="figure-sub">NC Promise caps out-of-state tuition by state law</span>
-        </td>
-        <td>
-          <span class="dash">&mdash;</span>
-        </td>
-        <td><span class="how-tag">GPA</span><span class="figure-sub">Flat NC Promise tuition cap; small GPA-based awards (e.g. Honors at 3.5+). Test-optional at 2.8+ GPA.</span></td>
-        <td>
-          <div class="bulbs"><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span></div>
-          <span class="rec-label">5/10 &middot; Regional, elevated by faculty</span>
-        </td>
-        <td><span class="flag flag-red">RISK</span><br><span style="font-size:14px;">Named annual "Program Continuation Policy" &amp; 2.5 GPA minimum &mdash; documented</span></td>
-        <td style="font-size:14px;color:var(--ink-soft);">Audition/interview only, competitive entry</td>
-      </tr>
-      <tr>
-        <td class="school">
-          <span class="school-name"><a href="https://www.csuchico.edu/academics/majors-programs/musical-theatre-bfa.shtml" target="_blank" rel="noopener">Chico State</a></span>
-          <span class="school-tag">Chico, CA</span>
-        </td>
-        <td>
-          <span class="figure">$29,000</span>
-          <span class="figure-sub">Cheapest of the CA options; off-campus runs even cheaper</span>
-        </td>
-        <td>
-          <span class="dash">&mdash;</span>
-        </td>
-        <td><span class="how-tag">Not found</span><span class="figure-sub">No merit program found. CSU campuses are test-free for admission.</span></td>
-        <td>
-          <div class="bulbs"><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span></div>
-          <span class="rec-label">3/10 &middot; Regional CSU, not nationally ranked</span>
-        </td>
-        <td><span class="flag flag-green">CLEAR</span><br><span style="font-size:14px;">No formal policy found</span></td>
-        <td style="font-size:14px;color:var(--ink-soft);">Video prescreen, virtual or on-campus</td>
-      </tr>
-      <tr>
-        <td class="school">
-          <span class="school-name"><a href="https://catalog.csustan.edu/preview_program.php?catoid=37&amp;poid=8530" target="_blank" rel="noopener">Stanislaus State</a></span>
-          <span class="school-tag">Turlock, CA</span>
-          <span class="badge-not-bfa">BA, NOT BFA</span>
-        </td>
-        <td>
-          <span class="figure">$29,090</span>
-          <span class="figure-sub">CA resident, on campus &mdash; Stan State&rsquo;s own 2026&ndash;27 estimate</span>
-        </td>
-        <td>
-          <span class="dash">&mdash;</span>
-        </td>
-        <td><span class="how-tag">Application-based</span><span class="figure-sub">One general scholarship application (~180 awards). No automatic merit grid found.</span></td>
-        <td>
-          <div class="bulbs"><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span></div>
-          <span class="rec-label">2/10 &middot; New major (launched ~fall 2024); no national profile yet</span>
-        </td>
-        <td><span class="flag flag-green">CLEAR</span><br><span style="font-size:14px;">No audition or cut policy in the 2026&ndash;27 catalog; must enroll in Rehearsal &amp; Performance every semester</span></td>
-        <td style="font-size:14px;color:var(--ink-soft);">General Stan State admission; no entry audition found in the catalog</td>
-      </tr>
-      <tr>
-        <td class="school">
-          <span class="school-name"><a href="https://www.fullerton.edu/arts/theatre/students/areas-of-study/bfa-musical-theatre.html" target="_blank" rel="noopener">CSU Fullerton</a></span>
-          <span class="school-tag">Fullerton, CA</span>
-        </td>
-        <td>
-          <span class="figure">$32,000</span>
-          <span class="figure-sub">Small cohort keeps it competitive despite low cost</span>
-        </td>
-        <td>
-          <span class="dash">&mdash;</span>
-        </td>
-        <td><span class="how-tag">Not found</span><span class="figure-sub">No merit program found. CSU campuses are test-free for admission.</span></td>
-        <td>
-          <div class="bulbs"><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span></div>
-          <span class="rec-label">4/10 &middot; Small cohort adds selectivity, not prestige</span>
-        </td>
-        <td><span class="flag flag-green">CLEAR</span><br><span style="font-size:14px;">No cut system &mdash; confirmed by CSUF's own FAQ</span></td>
-        <td style="font-size:14px;color:var(--ink-soft);">Prescreen + live callback &middot; 12&ndash;16 admitted/yr</td>
-      </tr>
-      <tr>
-        <td class="school">
-          <span class="school-name"><a href="https://ttf.sdsu.edu/programs/theatre/ba-musical-theatre" target="_blank" rel="noopener">San Diego State University</a></span>
-          <span class="school-tag">San Diego, CA</span>
-          <span class="badge-not-bfa">BA, NOT BFA</span>
-        </td>
-        <td>
-          <span class="figure">$36,432</span>
-          <span class="figure-sub">CA resident, on campus &mdash; SDSU&rsquo;s own 2026&ndash;27 estimate</span>
-        </td>
-        <td>
-          <span class="dash">&mdash;</span>
-        </td>
-        <td><span class="how-tag">GPA (invite-only)</span><span class="figure-sub">SDSU Merit Scholarship ($7.5&ndash;10K/yr) is invitation-only: 4.30+ CSU-calculated GPA and a local SDSU-area high school. No automatic grid.</span></td>
-        <td>
-          <div class="bulbs"><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span></div>
-          <span class="rec-label">4/10 &middot; Dedicated BA MT major; SDSU also runs a long-standing MFA MT program (est. 1982)</span>
-        </td>
-        <td><span class="flag flag-red">RISK</span><br><span style="font-size:14px;">Candidacy gate &mdash; audition for the major only after ~60 units (2 years); must audition every semester once in</span></td>
-        <td style="font-size:14px;color:var(--ink-soft);">General SDSU admission first; MT audition after ~60 units (like UCI&rsquo;s gate)</td>
-      </tr>
-      <tr>
-        <td class="school">
-          <span class="school-name"><a href="https://cfa.fsu.edu/programs/bfa-music-theatre/" target="_blank" rel="noopener">Florida State University</a></span>
-          <span class="school-tag">Tallahassee, FL</span>
-        </td>
-        <td>
-          <span class="figure">$43,916</span>
-          <span class="figure-sub">Verified from FSU's own Fall 2026&ndash;Spring 2027 cost estimate page</span>
-        </td>
-        <td>
-          <span class="dash">&mdash;</span>
-        </td>
-        <td><span class="how-tag">GPA + SAT (unconfirmed)</span><span class="figure-sub">Out-of-state waiver reportedly set by GPA and test scores. FSU publishes no cutoffs.</span></td>
-        <td>
-          <div class="bulbs"><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span></div>
-          <span class="rec-label">7/10 &middot; Called out as strong value at its reputation tier</span>
-        </td>
-        <td><span class="flag flag-red">RISK</span><br><span style="font-size:14px;">Continuous semester review &mdash; probation then dismissal if standards slip &mdash; documented</span></td>
-        <td style="font-size:14px;color:var(--ink-soft);">Video prescreen, joint Music/Theatre program</td>
-      </tr>
-      <tr>
-        <td class="school">
-          <span class="school-name"><a href="https://www.montclair.edu/academics/programs/bfa-musical-theatre" target="_blank" rel="noopener">Montclair State University</a></span>
-          <span class="school-tag">Montclair, NJ</span>
-        </td>
-        <td>
-          <span class="figure">$47,500</span>
-          <span class="figure-sub">12 miles from Manhattan</span>
-        </td>
-        <td>
-          <span class="figure best-case">$43,489</span><span class="figure-sub">w/ avg. merit award (&ndash;$4,011, relatively small)</span>
-        </td>
-        <td><span class="how-tag">Unclear</span><span class="figure-sub">Presidential Scholarship rewards high school achievement. No published matrix, so the SAT&rsquo;s role is unconfirmed.</span></td>
-        <td>
-          <div class="bulbs"><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span></div>
-          <span class="rec-label">6/10 &middot; NAST accredited, notable Broadway alum</span>
-        </td>
-        <td><span class="flag flag-red">RISK</span><br><span style="font-size:14px;">Yearly juries &mdash; real, documented</span></td>
-        <td style="font-size:14px;color:var(--ink-soft);">Common Prescreen + optional Unifieds</td>
-      </tr>
-      <tr>
-        <td class="school">
-          <span class="school-name"><a href="https://www.wvu.edu/academics/programs/musical-theatre-bfa/" target="_blank" rel="noopener">West Virginia University</a></span>
-          <span class="school-tag">Morgantown, WV</span>
-        </td>
-        <td>
-          <span class="figure">$50,000</span>
-          <span class="figure-sub">Possible additional college-level tuition on top</span>
-        </td>
-        <td>
-          <span class="figure best-case">$32,000</span><span class="figure-sub">Climb Higher Level 1 ($18K/yr, WVU&rsquo;s Fall 2027 table): needs 3.8+ weighted GPA and SAT 1360+. Subtracted from the ~$50K estimate</span>
-        </td>
-        <td><span class="how-tag">GPA + SAT</span><span class="figure-sub">Automatic. Top tier ($18K) needs 3.8+ weighted GPA and SAT 1360+. Lower tiers are GPA-only ($16K / $13K / $10K).</span></td>
-        <td>
-          <div class="bulbs"><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span></div>
-          <span class="rec-label">5/10 &middot; Conservatory-style, not nationally listed</span>
-        </td>
-        <td><span class="flag flag-red">RISK</span><br><span style="font-size:14px;">Documented sophomore-year review &amp; probation</span></td>
-        <td style="font-size:14px;color:var(--ink-soft);">Audition required, 20hrs/wk training jr/sr year</td>
-      </tr>
-      <tr>
-        <td class="school">
-          <span class="school-name"><a href="https://www.unco.edu/programs/musical-theatre-bachelor-fine-arts/" target="_blank" rel="noopener">University of Northern Colorado</a></span>
-          <span class="school-tag">Greeley, CO</span>
-        </td>
-        <td>
-          <span class="figure">$50,290</span>
-          <span class="figure-sub">Nonresident/non-WUE sticker &mdash; UNC's own 2025&ndash;26 published budget guide; 2026&ndash;27 rates finalize in June, expected to rise slightly</span>
-        </td>
-        <td>
-          <span class="figure best-case">$40,946</span><span class="figure-sub">WUE resident rate &mdash; CA qualifies, confirmed via WICHE's own eligibility finder</span>
-        </td>
-        <td><span class="how-tag">GPA</span><span class="figure-sub">Automatic at admission, mainly GPA. Test-optional. WUE pricing is separate.</span></td>
-        <td>
-          <div class="bulbs"><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span></div>
-          <span class="rec-label">5/10 &middot; National recruiting, real industry pipeline, not top-10 listed</span>
-        </td>
-        <td><span class="flag flag-red">RISK</span><br><span style="font-size:14px;">Must audition for every mainstage show &amp; accept assigned roles &mdash; noncompliance risks expulsion &mdash; documented</span></td>
-        <td style="font-size:14px;color:var(--ink-soft);">Audition only, national recruiting, NYC Senior Showcase</td>
-      </tr>
-      <tr>
-        <td class="school">
-          <span class="school-name"><a href="https://www.okcu.edu/programs/music-theater" target="_blank" rel="noopener">Oklahoma City University</a></span>
-          <span class="school-tag">Oklahoma City, OK</span>
-          <span class="badge-not-bfa">BM, NOT BFA</span>
-        </td>
-        <td>
-          <span class="figure">$51,400</span>
-          <span class="figure-sub">Sticker before talent scholarship</span>
-        </td>
-        <td>
-          <span class="figure best-case">$37,500</span><span class="figure-sub">typical w/ talent scholarship</span>
-        </td>
-        <td><span class="how-tag">GPA + audition</span><span class="figure-sub">Automatic GPA award ($3&ndash;6K for arts) plus audition talent awards. Test-optional.</span></td>
-        <td>
-          <div class="bulbs"><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb"></span></div>
-          <span class="rec-label">9/10 &middot; Repeatedly cited on national top-10 lists</span>
-        </td>
-        <td><span class="flag flag-red">RISK</span><br><span style="font-size:14px;">Mandatory semester juries &mdash; must hit performance benchmarks to advance/graduate &mdash; documented</span></td>
-        <td style="font-size:14px;color:var(--ink-soft);">National Common Prescreen circuit</td>
-      </tr>
-      <tr>
-        <td class="school">
-          <span class="school-name"><a href="https://www.su.edu/conservatory/areas-of-study/bachelor-of-fine-arts-in-musical-theatre/" target="_blank" rel="noopener">Shenandoah University</a></span>
-          <span class="school-tag">Winchester, VA</span>
-        </td>
-        <td>
-          <span class="figure">$61,422</span>
-          <span class="figure-sub">Verified from SU's own 2026&ndash;27 Conservatory cost of attendance page; no in-state/out-of-state distinction (private)</span>
-        </td>
-        <td>
-          <span class="dash">&mdash;</span>
-        </td>
-        <td><span class="how-tag">GPA or audition</span><span class="figure-sub">Academic award $7&ndash;17K (GPA; SAT/ACT also factor) or Conservatory award $2&ndash;20K by audition. The conservatory award replaces the academic one.</span></td>
-        <td>
-          <div class="bulbs"><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span></div>
-          <span class="rec-label">7/10 &middot; Only US program dedicated to pop/rock musical; ~18/yr admitted, &lt;3% acceptance (third-party estimate)</span>
-        </td>
-        <td><span class="flag flag-red">RISK</span><br><span style="font-size:14px;">C-minimum in major courses &amp; mandatory audition/role acceptance &mdash; documented</span></td>
-        <td style="font-size:14px;color:var(--ink-soft);">Two-step audition (prescreen + live)</td>
-      </tr>
-      <tr>
-        <td class="school">
-          <span class="school-name"><a href="https://www.amda.edu/academics/undergraduate/areas-of-study/musical-theatre/" target="_blank" rel="noopener">AMDA College of the Performing Arts</a></span>
-          <span class="school-tag">Los Angeles, CA</span>
-        </td>
-        <td>
-          <span class="figure">$74,600</span>
-          <span class="figure-sub">AMDA's own 2027&ndash;28 page: $65,600 billed on campus + $9,000 books/living &mdash; about $294K over 4 years</span>
-        </td>
-        <td>
-          <span class="figure best-case">$49,600</span><span class="figure-sub">Assumes the maximum $25K/yr audition scholarship AMDA advertises &mdash; a ceiling; typical award unknown</span>
-        </td>
-        <td><span class="how-tag">Audition</span><span class="figure-sub">Up to $25K/yr from the audition. Renewal needs a 2.5 GPA.</span></td>
-        <td>
-          <div class="bulbs"><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span></div>
-          <span class="rec-label">3/10 &middot; Not on the national top-MT lists used here; NAST accreditation ended Nov 2023; some industry-connected alumni</span>
-        </td>
-        <td><span class="flag flag-green">CLEAR</span><br><span style="font-size:14px;">Only a standard GPA process (under 2.0 &rarr; warning &rarr; probation &rarr; possible dismissal) &mdash; no performance-based cut found in the 2025&ndash;26 catalog</span></td>
-        <td style="font-size:14px;color:var(--ink-soft);">Audition required; rolling admission, 2.0 GPA expected; published acceptance rates conflict (24.5%&ndash;79%)</td>
-      </tr>
-      <tr>
-        <td class="school">
-          <span class="school-name"><a href="https://bostonconservatory.berklee.edu/musical-theater/bfa-musical-theater" target="_blank" rel="noopener">Boston Conservatory at Berklee</a></span>
-          <span class="school-tag">Boston, MA</span>
-        </td>
-        <td>
-          <span class="figure">$87,817</span>
-          <span class="figure-sub">Confirmed official 2026&ndash;27 sticker &mdash; most expensive school in this comparison by a wide margin</span>
-        </td>
-        <td>
-          <span class="figure best-case">$67,600</span><sup class="footnote-marker">&Vert;</sup><span class="figure-sub">Extrapolated estimate, NOT confirmed &mdash; see footnote before trusting this number</span>
-        </td>
-        <td><span class="how-tag">Audition</span><span class="figure-sub">Automatic through the audition; no separate application.</span></td>
-        <td>
-          <div class="bulbs"><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb lit"></span><span class="bulb"></span><span class="bulb"></span></div>
-          <span class="rec-label">8/10 &middot; Playbill "Big 10" most-represented-on-Broadway; consistently ranked among top MT programs</span>
-        </td>
-        <td><span class="flag flag-neutral">&mdash;</span><br><span style="font-size:14px;">Policies exist but are locked behind Berklee's student portal &mdash; not publicly verifiable</span></td>
-        <td style="font-size:14px;color:var(--ink-soft);">Two-step audition; ~92% of students receive institutional aid (per BC's own materials)</td>
-      </tr>
-    </tbody>
+    <tbody id="table-body"></tbody>
   </table>
   </div>
 
@@ -951,6 +645,7 @@ function row(r){
         <span class="school-name">${r.url ? `<a href="${r.url}" target="_blank" rel="noopener">${r.school}</a>` : r.school}</span>
         <span class="school-tag">${r.tag}</span>${r.locationFootnote === 'section' ? '<sup class="footnote-marker">&sect;</sup>' : r.locationFootnote === 'pilcrow' ? '<sup class="footnote-marker">&Vert;</sup>' : r.locationFootnote ? '<sup class="footnote-marker">&Dagger;</sup>' : ''}
         ${r.notBfa ? `<span class="badge-not-bfa">${typeof r.notBfa === 'string' ? r.notBfa : 'NOT BFA MT'}</span>` : ''}
+        <div>${statusBadges(r)}</div>
       </td>
       <td>
         <span class="figure">${money(r.cost)}</span>
@@ -970,15 +665,42 @@ function row(r){
   `;
 }
 
-function dividerRow(){
-  return `<tr class="divider-row"><td colspan="7">Top picks, above &mdash; full field, below</td></tr>`;
+const STATUS = {
+  "UC Irvine":"waiting", "UCLA":"waiting", "Nazareth University":"waiting",
+  "Montclair State University":"waiting", "CSU Fullerton":"waiting",
+  "San Diego State University":"waiting", "Chico State":"waiting",
+  "AMDA College of the Performing Arts":"safety",
+  "Western Carolina University":"none", "Stanislaus State":"none",
+  "Florida State University":"none", "West Virginia University":"none",
+  "University of Northern Colorado":"none", "Oklahoma City University":"none",
+  "Boston Conservatory at Berklee":"none",
+  "Shenandoah University":"unknown"
+};
+
+function statusBadges(r){
+  const st = STATUS[r.school];
+  let out = '';
+  if(r.firstChoice) out += '<span class="badge-status badge-top">TOP 3</span>';
+  if(st === 'waiting') out += '<span class="badge-status st-waiting">APPLIED &middot; WAITING</span><span class="status-sub">Academic decision + audition pending</span>';
+  else if(st === 'safety') out += '<span class="badge-status st-safety">SAFETY &middot; JULY AUDITION</span><span class="status-sub">Rolling admission; audition in July</span>';
+  else if(st === 'none') out += '<span class="badge-status st-none">NOT APPLIED</span>';
+  else out += '<span class="badge-status st-unknown">STATUS NOT CONFIRMED</span>';
+  return out;
+}
+
+function sectionRow(label, n){
+  return `<tr class="divider-row"><td colspan="7">${label} &middot; <span class="count">${n}</span></td></tr>`;
 }
 
 function render(rows){
   const body = document.getElementById('table-body');
-  const firstChoices = rows.filter(r=>r.firstChoice);
-  const rest = rows.filter(r=>!r.firstChoice);
-  body.innerHTML = firstChoices.map(row).join('') + dividerRow() + rest.map(row).join('');
+  const groups = [
+    ["Top 3", rows.filter(r=>r.firstChoice)],
+    ["Applied &mdash; waiting on academic decision &amp; audition", rows.filter(r=>!r.firstChoice && STATUS[r.school]==='waiting')],
+    ["Safety &mdash; AMDA, July audition", rows.filter(r=>!r.firstChoice && STATUS[r.school]==='safety')],
+    ["Not applied", rows.filter(r=>!r.firstChoice && (STATUS[r.school]==='none' || STATUS[r.school]==='unknown'))]
+  ];
+  body.innerHTML = groups.filter(g=>g[1].length).map(g=>sectionRow(g[0], g[1].length) + g[1].map(row).join('')).join('');
 }
 
 let sortState = {key:'cost', dir:1};
