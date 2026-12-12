@@ -218,6 +218,7 @@
   .st-waiting{background:#e4ebe4;color:var(--green-deep);}
   .st-safety{background:#f3e8cf;color:var(--gold-deep);}
   .st-none{background:#e9e4d6;color:var(--ink-soft);}
+  .st-closed{background:#f1e2df;color:var(--red-deep);}
   .st-unknown{background:#fff;color:var(--ink-soft);border:1px dashed var(--ink-faint);}
   .badge-top{background:var(--gold);color:#fff;}
   .status-sub{display:block;font-size:12.5px;color:var(--ink-faint);margin-top:3px;}
@@ -674,7 +675,7 @@ const STATUS = {
   "Florida State University":"none", "West Virginia University":"none",
   "University of Northern Colorado":"none", "Oklahoma City University":"none",
   "Boston Conservatory at Berklee":"none",
-  "Shenandoah University":"unknown"
+  "Shenandoah University":"closed"
 };
 
 function statusBadges(r){
@@ -684,6 +685,7 @@ function statusBadges(r){
   if(st === 'waiting') out += '<span class="badge-status st-waiting">APPLIED &middot; WAITING</span><span class="status-sub">Academic decision + audition pending</span>';
   else if(st === 'safety') out += '<span class="badge-status st-safety">SAFETY &middot; JULY AUDITION</span><span class="status-sub">Rolling admission; audition in July</span>';
   else if(st === 'none') out += '<span class="badge-status st-none">NOT APPLIED</span>';
+  else if(st === 'closed') out += '<span class="badge-status st-closed">APPLIED &middot; NOT ACCEPTED</span>';
   else out += '<span class="badge-status st-unknown">STATUS NOT CONFIRMED</span>';
   return out;
 }
@@ -698,7 +700,8 @@ function render(rows){
     ["Top 3", rows.filter(r=>r.firstChoice)],
     ["Applied &mdash; waiting on academic decision &amp; audition", rows.filter(r=>!r.firstChoice && STATUS[r.school]==='waiting')],
     ["Safety &mdash; AMDA, July audition", rows.filter(r=>!r.firstChoice && STATUS[r.school]==='safety')],
-    ["Not applied", rows.filter(r=>!r.firstChoice && (STATUS[r.school]==='none' || STATUS[r.school]==='unknown'))]
+    ["Not applied", rows.filter(r=>!r.firstChoice && STATUS[r.school]==='none')],
+    ["Applied &mdash; not accepted", rows.filter(r=>!r.firstChoice && STATUS[r.school]==='closed')]
   ];
   body.innerHTML = groups.filter(g=>g[1].length).map(g=>sectionRow(g[0], g[1].length) + g[1].map(row).join('')).join('');
 }
